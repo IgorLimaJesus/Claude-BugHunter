@@ -25,7 +25,8 @@ GROUPS = [
         "m365-entra-attack", "okta-attack", "cloud-iam-deep", "vmware-vcenter-attack",
         "enterprise-vpn-attack", "apk-redteam-pipeline", "ios-redteam-pipeline",
         "supply-chain-attack-recon", "meme-coin-audit", "web3-audit"}),
-    ("Recon & OSINT", lambda n: "osint" in n or "recon" in n or n == "security-arsenal"),
+    ("Recon & OSINT", lambda n: "osint" in n or "recon" in n or n in {
+        "security-arsenal", "org-attack-surface", "cloud-saas-exposure"}),
     ("Methodology & mindset", lambda n: n in {
         "bb-methodology", "bug-bounty", "bb-local-toolkit", "redteam-mindset",
         "regression-hunting"}),

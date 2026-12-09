@@ -6,6 +6,13 @@ versioning is loosely [SemVer](https://semver.org/) at the bundle level.
 
 ## [Unreleased]
 
+### Added
+- **`org-attack-surface` and `cloud-saas-exposure` skills, imported from the sister project
+  [Claude-OSINT](https://github.com/elementalsouls/Claude-OSINT).** Org-first footprint mapping
+  (subsidiaries, owned domains, netblocks/ASN) and cloud storage / supply-chain / control-plane
+  exposure discovery. Descriptions shortened to fit the 1,024-character limit; content otherwise
+  unchanged. Both are listed under Recon & OSINT.
+
 ### Fixed
 - **`engine/memory.py`: take the vuln class from the last key field and sanitize the rollup
   host.** `_parse_key` split on the first `|`, so a `|` in the URL shifted the fields and a

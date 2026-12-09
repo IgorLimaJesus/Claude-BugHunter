@@ -571,6 +571,12 @@ def prune_inert_params(items, log=print, scope=None):
         if verdict == "compare":
             tcode, tbody = _probe(f"{base_path}?{param}={marker}", allow=allow)
             verdict = _probe_verdict(tcode)
+            # Only the no-param baseline can say the endpoint is gone. A live
+            # endpoint that turns 404/410 for `?id=<junk>` looked the value up:
+            # the param is processed (the classic IDOR shape), so compare it,
+            # which keeps it because the status changed.
+            if verdict == "dead":
+                verdict = "compare"
         if verdict == "unjudged":
             kept.append(it)                            # probe failed or gated — can't judge; keep, don't prune
             unjudged += 1

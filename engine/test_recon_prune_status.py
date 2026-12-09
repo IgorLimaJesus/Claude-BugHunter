@@ -75,9 +75,19 @@ class PruneStatusTests(unittest.TestCase):
                 kept, _ = _prune({("/gone", False): (status, "not found")}, [_item("/gone", "x")])
                 self.assertEqual(kept, [])
 
-    def test_param_probe_404_is_still_dropped(self):
-        kept, _ = _prune({("/p", False): (200, "ok"), ("/p", True): (404, "nope")}, [_item("/p", "x")])
-        self.assertEqual(kept, [])
+    def test_param_probe_404_on_live_base_is_kept(self):
+        # /item answers 200, /item?id=<junk> answers 404: the id was looked up,
+        # so the param is processed (IDOR surface), not a dead endpoint.
+        for status in (404, 410):
+            with self.subTest(status=status):
+                kept, _ = _prune({("/p", False): (200, "ok"), ("/p", True): (status, "nope")},
+                                 [_item("/p", "id")])
+                self.assertEqual(kept, ["id"])
+
+    def test_param_probe_404_on_400_base_is_kept(self):
+        kept, _ = _prune({("/p", False): (400, "missing id"), ("/p", True): (404, "no such id")},
+                         [_item("/p", "id")])
+        self.assertEqual(kept, ["id"])
 
     def test_inert_param_is_still_dropped(self):
         body = "<html>same page</html>"
